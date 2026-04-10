@@ -2,23 +2,20 @@
 
 namespace PinaNotifications\Transports;
 
-use PinaNotifications\Messages\Message;
+use PinaNotifications\Messages\MessageInterface;
 
 class StackExampleTransport implements TransportInterface
 {
 
     protected $buffer = [];
 
-    /**
-     * @inheritDoc
-     */
-    public function send(string $address, Message $message): bool
+    public function send(string $address, MessageInterface $message): bool
     {
         array_push($this->buffer, $message);
         return true;
     }
 
-    public function pop(): ?Message
+    public function pop(): ?MessageInterface
     {
         return array_pop($this->buffer);
     }

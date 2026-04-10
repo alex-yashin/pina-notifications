@@ -3,7 +3,7 @@
 namespace PinaNotifications\Recipients;
 
 use PinaNotifications\Addresses\AddressResolverRegistry;
-use PinaNotifications\Messages\Message;
+use PinaNotifications\Messages\MessageInterface;
 use PinaNotifications\Transports\TransportInterface;
 use PinaNotifications\Transports\TransportRegistry;
 
@@ -16,7 +16,7 @@ class UserRecipient implements RecipientInterface
         $this->userId = $userId;
     }
 
-    public function notify(Message $message): bool
+    public function notify(MessageInterface $message): bool
     {
         $transports = $this->resolveTransports();
         foreach ($transports as $type => $transport) {

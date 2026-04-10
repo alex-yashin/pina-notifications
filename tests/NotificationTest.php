@@ -22,7 +22,7 @@ class NotificationTest extends TestCase
      */
     public function test1()
     {
-        App::init('test', __DIR__ . '/config');
+        App::init(__DIR__ . '/config');
 
         $transport = new StackExampleTransport();
         TransportRegistry::set('phone', $transport);

@@ -4,7 +4,7 @@ namespace PinaNotifications\Messages;
 
 use Pina\Http\Url;
 
-class Message
+class Message implements MessageInterface
 {
 
     protected $title = '';

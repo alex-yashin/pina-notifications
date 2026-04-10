@@ -2,7 +2,7 @@
 
 namespace PinaNotifications\Recipients;
 
-use PinaNotifications\Messages\Message;
+use PinaNotifications\Messages\MessageInterface;
 use PinaNotifications\Transports\TransportRegistry;
 
 class PhoneRecipient implements RecipientInterface
@@ -14,7 +14,7 @@ class PhoneRecipient implements RecipientInterface
         $this->phone = $phone;
     }
 
-     public function notify(Message $message): bool
+     public function notify(MessageInterface $message): bool
      {
          return TransportRegistry::get('phone')->send($this->phone, $message);
      }

@@ -2,7 +2,7 @@
 
 namespace PinaNotifications\Transports;
 
-use PinaNotifications\Messages\Message;
+use PinaNotifications\Messages\MessageInterface;
 
 interface TransportInterface
 {
@@ -11,5 +11,5 @@ interface TransportInterface
      * Или false, если отправка невозможна (адрес недостижим для отправки),
      * чтобы система попыталась найти другой транспорт в порядке приоритета
      */
-    public function send(string $address, Message $message): bool;
+    public function send(string $address, MessageInterface $message): bool;
 }

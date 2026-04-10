@@ -2,9 +2,9 @@
 
 namespace PinaNotifications\Recipients;
 
-use PinaNotifications\Messages\Message;
+use PinaNotifications\Messages\MessageInterface;
 
 interface RecipientInterface
 {
-    public function notify(Message $message): bool;
+    public function notify(MessageInterface $message): bool;
 }
