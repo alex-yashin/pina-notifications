@@ -5,7 +5,7 @@ namespace PinaNotifications\Endpoints;
 
 
 use Pina\App;
-use Pina\Controls\RecordForm;
+use Pina\Controls\Record\RecordForm;
 use Pina\Controls\SidebarWrapper;
 use Pina\Data\DataRecord;
 use Pina\Data\Schema;

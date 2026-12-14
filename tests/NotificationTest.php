@@ -69,7 +69,7 @@ class NotificationTest extends TestCase
         $this->assertEquals(strval($transport->pop()->getLink()), 'http://yandex.ru');
         $this->assertNull($transport->pop());
 
-        App::container()->set('base_url', new Location('', new Url('http://yandex.ru/')));
+        App::singletons()->set('base_url', new Location('', new Url('http://yandex.ru/')));
 
         $template = new MessageTemplate('', 'Hello, %name%', new UrlTemplate('products/:id', ['id' => '%product_id%']));
         $template->make(['name' => 'my darling', 'product_id' => 5]);
